@@ -222,25 +222,33 @@ impl GraphqlAstAnalyzer {
         if let Some(re) = RE_GQL_BARE_TYPENAME.get() {
             if re.is_match(raw_query.trim()) {
                 tokens.has_abuse = true;
-                tokens.active_tokens.push("GRAPHQL_BARE_TYPENAME_RECON".to_string());
+                tokens
+                    .active_tokens
+                    .push("GRAPHQL_BARE_TYPENAME_RECON".to_string());
             }
         }
         if let Some(re) = RE_GQL_DANGEROUS_MUTATION.get() {
             if re.is_match(&raw_query) {
                 tokens.has_abuse = true;
-                tokens.active_tokens.push("GRAPHQL_DESTRUCTIVE_MUTATION".to_string());
+                tokens
+                    .active_tokens
+                    .push("GRAPHQL_DESTRUCTIVE_MUTATION".to_string());
             }
         }
         if let Some(re) = RE_GQL_SENSITIVE_FIELD.get() {
             if re.is_match(&raw_query) {
                 tokens.has_abuse = true;
-                tokens.active_tokens.push("GRAPHQL_SENSITIVE_FIELD_PROJECTION".to_string());
+                tokens
+                    .active_tokens
+                    .push("GRAPHQL_SENSITIVE_FIELD_PROJECTION".to_string());
             }
         }
         if let Some(re) = RE_GQL_FRAGMENT_TYPENAME.get() {
             if re.is_match(&raw_query) {
                 tokens.has_abuse = true;
-                tokens.active_tokens.push("GRAPHQL_FRAGMENT_TYPENAME_PROBE".to_string());
+                tokens
+                    .active_tokens
+                    .push("GRAPHQL_FRAGMENT_TYPENAME_PROBE".to_string());
             }
         }
 

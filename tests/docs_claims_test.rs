@@ -195,7 +195,10 @@ fn docs_mirrors_track_their_root_sources() {
     for (a, b) in [
         ("README.md", "docs/index.md"),
         ("satguardian_white_paper.md", "docs/research/white-paper.md"),
-        ("COMPARATIVE_ANALYSIS_PRE_VS_SATGUARDIAN.md", "docs/benchmarks/comparative-analysis.md"),
+        (
+            "COMPARATIVE_ANALYSIS_PRE_VS_SATGUARDIAN.md",
+            "docs/benchmarks/comparative-analysis.md",
+        ),
     ] {
         let headings = |p: &Path| -> Vec<String> {
             read(p)

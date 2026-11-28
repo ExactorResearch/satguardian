@@ -662,11 +662,36 @@ fn init_regexes() {
         // (`SEL\nECT`, `UN\nION`). Generated per split position so plain
         // keywords and common English bigrams ("the n", "in to") stay out.
         let words = [
-            "union", "select", "from", "where", "update", "delete", "insert",
-            "left", "right", "inner", "outer", "group", "order", "having",
-            "distinct", "case", "else", "limit", "procedure", "analyse",
-            "extractvalue", "updatexml", "concat", "substring", "waitfor",
-            "benchmark", "outfile", "dumpfile", "regexp", "values",
+            "union",
+            "select",
+            "from",
+            "where",
+            "update",
+            "delete",
+            "insert",
+            "left",
+            "right",
+            "inner",
+            "outer",
+            "group",
+            "order",
+            "having",
+            "distinct",
+            "case",
+            "else",
+            "limit",
+            "procedure",
+            "analyse",
+            "extractvalue",
+            "updatexml",
+            "concat",
+            "substring",
+            "waitfor",
+            "benchmark",
+            "outfile",
+            "dumpfile",
+            "regexp",
+            "values",
         ];
         let mut alts: Vec<String> = Vec::new();
         for word in words {
@@ -979,7 +1004,8 @@ fn init_regexes() {
         // /[?]tc/pa[?]swd → /etc/passwd, /a[b///]c — bracket classes containing
         // glob metachars (?*^!+@/-/~) or '/' between path segments. Plain
         // PHP array params a[0]/a[status] carry no metachar and stay safe.
-        Regex::new(r#"(?i)/[^\s?&#"']{0,80}\[(?:[^\]]{0,7}[\^!*?+@/\-~][^\]]{0,7})\][^\s?&#"']*"#).unwrap()
+        Regex::new(r#"(?i)/[^\s?&#"']{0,80}\[(?:[^\]]{0,7}[\^!*?+@/\-~][^\]]{0,7})\][^\s?&#"']*"#)
+            .unwrap()
     });
     let _ = RE_PROCESS_SUBST.get_or_init(|| {
         // Bash process substitution <(cmd) / >(cmd) and $(cmd) variants
@@ -1011,7 +1037,8 @@ fn init_regexes() {
     let _ = RE_NC_OBFUSCATED.get_or_init(|| {
         // nc/ncat/netcat with listen/exfil flags separated by variable
         // indirection: a=nc&&$a -nlvp 555 (CRS 932239).
-        Regex::new(r#"(?i)\b(?:nc|ncat|netcat)\b[^\n]{0,40}?-[a-zA-Z]*[el][a-zA-Z]*\s+\d{2,5}"#).unwrap()
+        Regex::new(r#"(?i)\b(?:nc|ncat|netcat)\b[^\n]{0,40}?-[a-zA-Z]*[el][a-zA-Z]*\s+\d{2,5}"#)
+            .unwrap()
     });
     let _ = RE_HOSTILE_SCHEME_EXTRA.get_or_init(|| {
         // Additional non-HTTP schemes usable only as server-side fetch or
@@ -1384,17 +1411,78 @@ fn init_regexes() {
                 .collect()
         };
         let words = [
-            "select", "union", "insert", "update", "delete", "drop", "alter",
-            "create", "truncate", "exec", "declare", "from", "where", "and",
-            "or", "xor", "not", "null", "like", "in", "is", "as", "on",
-            "join", "group", "order", "having", "limit", "offset", "values",
-            "set", "into", "with", "distinct", "case", "when", "then",
-            "else", "end", "cast", "convert", "collate", "asc", "desc",
-            "between", "exists", "table", "database", "schema", "index",
-            "view", "procedure", "function", "trigger", "primary", "key",
-            "foreign", "references", "constraint", "default", "check",
-            "unique", "grant", "revoke", "commit", "rollback", "begin",
-            "transaction", "savepoint", "release", "lock", "unlock",
+            "select",
+            "union",
+            "insert",
+            "update",
+            "delete",
+            "drop",
+            "alter",
+            "create",
+            "truncate",
+            "exec",
+            "declare",
+            "from",
+            "where",
+            "and",
+            "or",
+            "xor",
+            "not",
+            "null",
+            "like",
+            "in",
+            "is",
+            "as",
+            "on",
+            "join",
+            "group",
+            "order",
+            "having",
+            "limit",
+            "offset",
+            "values",
+            "set",
+            "into",
+            "with",
+            "distinct",
+            "case",
+            "when",
+            "then",
+            "else",
+            "end",
+            "cast",
+            "convert",
+            "collate",
+            "asc",
+            "desc",
+            "between",
+            "exists",
+            "table",
+            "database",
+            "schema",
+            "index",
+            "view",
+            "procedure",
+            "function",
+            "trigger",
+            "primary",
+            "key",
+            "foreign",
+            "references",
+            "constraint",
+            "default",
+            "check",
+            "unique",
+            "grant",
+            "revoke",
+            "commit",
+            "rollback",
+            "begin",
+            "transaction",
+            "savepoint",
+            "release",
+            "lock",
+            "unlock",
         ];
         let body = words.iter().map(|w| kw(w)).collect::<Vec<_>>().join("|");
         Regex::new(&format!("(?i)\\b(?:{})\\b", body)).unwrap()
@@ -1428,7 +1516,10 @@ fn init_regexes() {
     let _ = RE_SEMI_DANGEROUS.get_or_init(|| {
         // rmt-* commands, trap handlers, account tools after a separator,
         // and $var cmd chains (CRS 932235/932236).
-        Regex::new(r#"(?i);\s*(?:rmt-(?:tar|dump)|trap|lastlogin|adduser)\b|[|;]\s*\$[a-zA-Z_]\w*\s+\w+"#).unwrap()
+        Regex::new(
+            r#"(?i);\s*(?:rmt-(?:tar|dump)|trap|lastlogin|adduser)\b|[|;]\s*\$[a-zA-Z_]\w*\s+\w+"#,
+        )
+        .unwrap()
     });
     let _ = RE_GLOB_CMD.get_or_init(|| {
         // Shell glob character-class inside a command word: adduse[r] ->
@@ -1438,7 +1529,8 @@ fn init_regexes() {
     });
     let _ = RE_UNAME_VAR.get_or_init(|| {
         // uname$u -a — variable glued to a system-info command (CRS 932240).
-        Regex::new(r#"(?i)\b(?:uname|id|whoami|hostname|pwd|env|date|which|type)\s*\$\w*\s+-"#).unwrap()
+        Regex::new(r#"(?i)\b(?:uname|id|whoami|hostname|pwd|env|date|which|type)\s*\$\w*\s+-"#)
+            .unwrap()
     });
     let _ = RE_INTERP_EVAL.get_or_init(|| {
         // Interpreters invoked with an eval flag AND an argument opener:
@@ -1746,9 +1838,8 @@ impl AstLexer {
             }
             hit
         };
-        let confusable_fold = d3_ctrl.chars().any(|c| !c.is_ascii())
-            || pct_encoded_alnum
-            || raw.contains("\\u");
+        let confusable_fold =
+            d3_ctrl.chars().any(|c| !c.is_ascii()) || pct_encoded_alnum || raw.contains("\\u");
 
         // Pass 4: Unicode Homoglyphs & Fullwidth ASCII normalization (U+FF01-U+FF5E -> U+0021-U+007E)
         let mut d4 = String::with_capacity(d3_ctrl.len());
@@ -2553,9 +2644,7 @@ impl AstLexer {
                 // Dotted-quad (with optional :port) or IPv4 short/decimal forms.
                 let host = t.split(':').next().unwrap_or(t);
                 let parts: Vec<&str> = host.split('.').collect();
-                if parts.len() == 4
-                    && parts.iter().all(|p| p.bytes().all(|b| b.is_ascii_digit()))
-                {
+                if parts.len() == 4 && parts.iter().all(|p| p.bytes().all(|b| b.is_ascii_digit())) {
                     if let Ok(a) = parts[0].parse::<u8>() {
                         let b: u8 = parts[1].parse().unwrap_or(255);
                         if a == 127 || a == 0 || (a == 169 && b == 254) {
@@ -2647,15 +2736,68 @@ impl AstLexer {
     fn is_mail_verb(w: &str) -> bool {
         matches!(
             w,
-            "USER"|"PASS"|"STAT"|"LIST"|"UIDL"|"RETR"|"DELE"|"NOOP"|"RSET"|"QUIT"
-                |"TOP"|"APOP"|"AUTH"|"CAPA"|"STLS"|"LOGIN"|"LOGOUT"|"SELECT"|"EXAMINE"
-                |"STATUS"|"LSUB"|"FETCH"|"STORE"|"SEARCH"|"UID"|"APPEND"|"COPY"|"MOVE"
-                |"EXPUNGE"|"CREATE"|"DELETE"|"RENAME"|"SUBSCRIBE"|"UNSUBSCRIBE"|"CHECK"
-                |"CLOSE"|"CAPABILITY"|"STARTTLS"|"AUTHENTICATE"|"ID"|"ENABLE"|"QUOTA"
-                |"GETQUOTA"|"MYRIGHTS"|"ACL"|"METADATA"|"NAMESPACE"|"GETMETADATA"
-                |"SETMETADATA"|"LISTMETADATA"|"GETANNOTATION"|"SETANNOTATION"
-                |"LISTANNOTATION"|"GETQUOTAROOT"|"SETQUOTAROOT"|"DELETEACL"|"MODIFYACL"
-                |"REPLACE"|"COMPRESS"|"DECOMPRESS"|"IDLE"|"DONE"
+            "USER"
+                | "PASS"
+                | "STAT"
+                | "LIST"
+                | "UIDL"
+                | "RETR"
+                | "DELE"
+                | "NOOP"
+                | "RSET"
+                | "QUIT"
+                | "TOP"
+                | "APOP"
+                | "AUTH"
+                | "CAPA"
+                | "STLS"
+                | "LOGIN"
+                | "LOGOUT"
+                | "SELECT"
+                | "EXAMINE"
+                | "STATUS"
+                | "LSUB"
+                | "FETCH"
+                | "STORE"
+                | "SEARCH"
+                | "UID"
+                | "APPEND"
+                | "COPY"
+                | "MOVE"
+                | "EXPUNGE"
+                | "CREATE"
+                | "DELETE"
+                | "RENAME"
+                | "SUBSCRIBE"
+                | "UNSUBSCRIBE"
+                | "CHECK"
+                | "CLOSE"
+                | "CAPABILITY"
+                | "STARTTLS"
+                | "AUTHENTICATE"
+                | "ID"
+                | "ENABLE"
+                | "QUOTA"
+                | "GETQUOTA"
+                | "MYRIGHTS"
+                | "ACL"
+                | "METADATA"
+                | "NAMESPACE"
+                | "GETMETADATA"
+                | "SETMETADATA"
+                | "LISTMETADATA"
+                | "GETANNOTATION"
+                | "SETANNOTATION"
+                | "LISTANNOTATION"
+                | "GETQUOTAROOT"
+                | "SETQUOTAROOT"
+                | "DELETEACL"
+                | "MODIFYACL"
+                | "REPLACE"
+                | "COMPRESS"
+                | "DECOMPRESS"
+                | "IDLE"
+                | "DONE"
         )
     }
 
@@ -2664,10 +2806,31 @@ impl AstLexer {
     fn is_dangerous_mail_verb(w: &str) -> bool {
         matches!(
             w,
-            "STORE"|"EXPUNGE"|"APPEND"|"COPY"|"MOVE"|"CREATE"|"DELETE"|"RENAME"|"REPLACE"
-                |"RETR"|"DELE"|"TOP"|"UIDL"|"RSET"|"SETQUOTA"|"GETQUOTA"|"SETQUOTAROOT"
-                |"GETQUOTAROOT"|"SETMETADATA"|"SETANNOTATION"|"DELETEACL"|"MODIFYACL"
-                |"ACL"|"NAMESPACE"|"ENABLE"
+            "STORE"
+                | "EXPUNGE"
+                | "APPEND"
+                | "COPY"
+                | "MOVE"
+                | "CREATE"
+                | "DELETE"
+                | "RENAME"
+                | "REPLACE"
+                | "RETR"
+                | "DELE"
+                | "TOP"
+                | "UIDL"
+                | "RSET"
+                | "SETQUOTA"
+                | "GETQUOTA"
+                | "SETQUOTAROOT"
+                | "GETQUOTAROOT"
+                | "SETMETADATA"
+                | "SETANNOTATION"
+                | "DELETEACL"
+                | "MODIFYACL"
+                | "ACL"
+                | "NAMESPACE"
+                | "ENABLE"
         )
     }
 
@@ -2675,9 +2838,24 @@ impl AstLexer {
     /// auth-bypass probe.
     fn is_privileged_mail_user(arg: &str) -> bool {
         const PRIV: &[&str] = &[
-            "admin", "root", "administrator", "postmaster", "webmaster", "hostmaster",
-            "sysadmin", "operator", "manager", "service", "backup", "oracle", "postgres",
-            "mysql", "superuser", "toor", "rescue", "adm",
+            "admin",
+            "root",
+            "administrator",
+            "postmaster",
+            "webmaster",
+            "hostmaster",
+            "sysadmin",
+            "operator",
+            "manager",
+            "service",
+            "backup",
+            "oracle",
+            "postgres",
+            "mysql",
+            "superuser",
+            "toor",
+            "rescue",
+            "adm",
         ];
         arg.split(|c: char| !c.is_ascii_alphanumeric())
             .any(|tok| PRIV.contains(&tok.to_ascii_lowercase().as_str()))
@@ -2698,29 +2876,61 @@ impl AstLexer {
             return false;
         }
         const DANGER_SEG: &[&str] = &[
-            "exec", "eval", "shell", "cmd", "pingback", "demo", "sayhello",
-            "listmethods", "multicall", "publish", "delete", "remove", "edit", "upload",
-            "import", "new", "set", "send", "mail", "login", "auth", "password", "config",
-            "option", "install", "upgrade", "backup", "restore", "admin", "run", "call",
+            "exec",
+            "eval",
+            "shell",
+            "cmd",
+            "pingback",
+            "demo",
+            "sayhello",
+            "listmethods",
+            "multicall",
+            "publish",
+            "delete",
+            "remove",
+            "edit",
+            "upload",
+            "import",
+            "new",
+            "set",
+            "send",
+            "mail",
+            "login",
+            "auth",
+            "password",
+            "config",
+            "option",
+            "install",
+            "upgrade",
+            "backup",
+            "restore",
+            "admin",
+            "run",
+            "call",
         ];
         const DANGER_PREFIX: &[&str] = &[
-            "exec", "eval", "shell", "system", "publish", "delete", "remove", "edit",
-            "upload", "import", "send", "mail", "login", "auth", "install", "upgrade",
-            "backup", "restore", "admin", "run", "call", "set", "new",
+            "exec", "eval", "shell", "system", "publish", "delete", "remove", "edit", "upload",
+            "import", "send", "mail", "login", "auth", "install", "upgrade", "backup", "restore",
+            "admin", "run", "call", "set", "new",
         ];
         for seg in name.split('.') {
-            if DANGER_SEG.contains(&seg)
-                || DANGER_PREFIX.iter().any(|p| seg.starts_with(p))
-            {
+            if DANGER_SEG.contains(&seg) || DANGER_PREFIX.iter().any(|p| seg.starts_with(p)) {
                 return true;
             }
         }
         // Namespace-scoped account enumeration (WordPress-style APIs).
         if let Some((ns, meth)) = name.split_once('.') {
             if matches!(ns, "wp" | "mt" | "metaweblog" | "movabletype")
-                && ["users", "authors", "profile", "options", "commentstatus", "pageoptions"]
-                    .iter()
-                    .any(|k| meth.contains(k))
+                && [
+                    "users",
+                    "authors",
+                    "profile",
+                    "options",
+                    "commentstatus",
+                    "pageoptions",
+                ]
+                .iter()
+                .any(|k| meth.contains(k))
             {
                 return true;
             }
@@ -2747,8 +2957,15 @@ impl AstLexer {
         }
         // SQL-ish bodies belong to the SQLi detectors, not protocol smuggling.
         let sqlish = [
-            " from ", " where ", " values(", " union ", " join ", " having ", " limit ",
-            " group by ", " order by ",
+            " from ",
+            " where ",
+            " values(",
+            " union ",
+            " join ",
+            " having ",
+            " limit ",
+            " group by ",
+            " order by ",
         ]
         .iter()
         .any(|k| lower.contains(k));
@@ -2800,9 +3017,16 @@ impl AstLexer {
                     || ul.contains(" -FLAGS")
                     || ul.starts_with("+FLAGS")
                     || ul.starts_with("-FLAGS");
-                let imap_flag = ["(\\SEEN", "(\\DELETED", "(\\FLAGGED", "(\\ANSWERED", "(\\DRAFT", "(\\RECENT"]
-                    .iter()
-                    .any(|f| ul.contains(f));
+                let imap_flag = [
+                    "(\\SEEN",
+                    "(\\DELETED",
+                    "(\\FLAGGED",
+                    "(\\ANSWERED",
+                    "(\\DRAFT",
+                    "(\\RECENT",
+                ]
+                .iter()
+                .any(|f| ul.contains(f));
                 // IMAP literal syntax `{n}` at end of a command line.
                 let literal = {
                     let trimmed = t.trim_end();
@@ -2831,20 +3055,23 @@ impl AstLexer {
             }
             match w1 {
                 // Dangerous Redis commands fire on a single line.
-                "CONFIG"|"EVAL"|"EVALSHA"|"MODULE"|"SLAVEOF"|"REPLICAOF"|"MONITOR"
-                |"SUBSCRIBE"|"PSUBSCRIBE"|"SSUBSCRIBE"|"SPUBLISH"|"FLUSHALL"|"FLUSHDB"
-                |"DEBUG"|"SHUTDOWN"|"SAVE"|"BGSAVE"|"BGREWRITEAOF"|"LASTSAVE"|"ROLE"
-                |"CLIENT"|"CLUSTER"|"SLOWLOG"|"MEMORY"|"OBJECT"|"SCRIPT"|"FAILOVER"
-                |"MIGRATE"|"SWAPDB"|"WAIT"|"LOLWUT"|"RESET" => return true,
+                "CONFIG" | "EVAL" | "EVALSHA" | "MODULE" | "SLAVEOF" | "REPLICAOF" | "MONITOR"
+                | "SUBSCRIBE" | "PSUBSCRIBE" | "SSUBSCRIBE" | "SPUBLISH" | "FLUSHALL"
+                | "FLUSHDB" | "DEBUG" | "SHUTDOWN" | "SAVE" | "BGSAVE" | "BGREWRITEAOF"
+                | "LASTSAVE" | "ROLE" | "CLIENT" | "CLUSTER" | "SLOWLOG" | "MEMORY" | "OBJECT"
+                | "SCRIPT" | "FAILOVER" | "MIGRATE" | "SWAPDB" | "WAIT" | "LOLWUT" | "RESET" => {
+                    return true
+                }
                 // Common verbs need corroboration (>=3 lines, no `=` args so
                 // `SET @x=1` style assignments do not count).
-                "AUTH"|"SELECT"|"SET"|"GET"|"DEL"|"EXISTS"|"INCR"|"DECR"|"APPEND"
-                |"LPUSH"|"RPUSH"|"LREM"|"SADD"|"SREM"|"ZADD"|"ZREM"|"HSET"|"HDEL"
-                |"EXPIRE"|"PEXPIRE"|"TTL"|"PTTL"|"PERSIST"|"RENAME"|"RENAMENX"|"MOVE"
-                |"PING"|"ECHO"|"TYPE"|"KEYS"|"SCAN"|"RANDOMKEY"|"DBSIZE"|"TIME"
-                |"STRLEN"|"GETRANGE"|"SETRANGE"|"MGET"|"MSET"|"INCRBY"|"DECRBY"
-                |"HGET"|"HGETALL"|"HLEN"|"LRANGE"|"LINDEX"|"LLEN"|"SCARD"|"SMEMBERS"
-                |"ZRANGE"|"ZCARD"|"ZCOUNT"|"GEOADD"|"XADD"|"XREAD"
+                "AUTH" | "SELECT" | "SET" | "GET" | "DEL" | "EXISTS" | "INCR" | "DECR"
+                | "APPEND" | "LPUSH" | "RPUSH" | "LREM" | "SADD" | "SREM" | "ZADD" | "ZREM"
+                | "HSET" | "HDEL" | "EXPIRE" | "PEXPIRE" | "TTL" | "PTTL" | "PERSIST"
+                | "RENAME" | "RENAMENX" | "MOVE" | "PING" | "ECHO" | "TYPE" | "KEYS" | "SCAN"
+                | "RANDOMKEY" | "DBSIZE" | "TIME" | "STRLEN" | "GETRANGE" | "SETRANGE" | "MGET"
+                | "MSET" | "INCRBY" | "DECRBY" | "HGET" | "HGETALL" | "HLEN" | "LRANGE"
+                | "LINDEX" | "LLEN" | "SCARD" | "SMEMBERS" | "ZRANGE" | "ZCARD" | "ZCOUNT"
+                | "GEOADD" | "XADD" | "XREAD"
                     if !t.contains('=') =>
                 {
                     redis += 1
@@ -3503,9 +3730,7 @@ impl AstLexer {
                     ws -= 1;
                 }
                 let ctx = &normalized[ws..start];
-                if RE_SSRF_PARAM_CONTEXT.get().unwrap().is_match(ctx)
-                    || ctx.contains("://")
-                {
+                if RE_SSRF_PARAM_CONTEXT.get().unwrap().is_match(ctx) || ctx.contains("://") {
                     tokens.has_ssrf_metadata = true;
                     tokens
                         .active_token_names
@@ -3587,9 +3812,7 @@ impl AstLexer {
         // 15d. cmd.exe FOR-loop syntax: `for %i in (set) do`, `for /f "tokens=…"`.
         if RE_CMD_FOR.get().unwrap().is_match(&normalized) {
             tokens.has_shell_chain = true;
-            tokens
-                .active_token_names
-                .push("CMD_FOR_LOOP".to_string());
+            tokens.active_token_names.push("CMD_FOR_LOOP".to_string());
         }
         // 15e. Perl dereference-and-execute: @{[system 'whoami']}.
         if RE_PERL_DEREF.get().unwrap().is_match(&normalized) {
@@ -3627,16 +3850,12 @@ impl AstLexer {
         // 15h. find(1) -exec/-delete command execution.
         if RE_FIND_EXEC.get().unwrap().is_match(&normalized) {
             tokens.has_shell_chain = true;
-            tokens
-                .active_token_names
-                .push("FIND_EXEC".to_string());
+            tokens.active_token_names.push("FIND_EXEC".to_string());
         }
         // 15i. Server-Side Includes exec directives.
         if RE_SSI_EXEC.get().unwrap().is_match(&normalized) {
             tokens.has_shell_chain = true;
-            tokens
-                .active_token_names
-                .push("SSI_INJECTION".to_string());
+            tokens.active_token_names.push("SSI_INJECTION".to_string());
         }
 
         // 16. Error-based / blind / file-write SQL primitives need an injection
@@ -4148,9 +4367,8 @@ impl AstLexer {
         // headers after the payload, so `$`-anchored patterns must run on the
         // request head (path + query + body) whose tail IS the payload.
         {
-            let mut head = String::with_capacity(
-                req.path.len() + req.query_string.len() + req.body.len() + 2,
-            );
+            let mut head =
+                String::with_capacity(req.path.len() + req.query_string.len() + req.body.len() + 2);
             head.push_str(&req.path);
             if !req.query_string.is_empty() {
                 head.push(' ');
@@ -4197,9 +4415,7 @@ impl AstLexer {
             }
             if RE_JS_LOOP_PROBE.get().unwrap().is_match(&head_norm) {
                 tokens.has_shell_chain = true;
-                tokens
-                    .active_token_names
-                    .push("JS_LOOP_PROBE".to_string());
+                tokens.active_token_names.push("JS_LOOP_PROBE".to_string());
             }
             // SQL tail fragments that need end-of-value anchoring: dangling
             // OR/AND, `;update`, `(select`, `IN (...)`, `IS NULL`, `<>`
@@ -4413,8 +4629,10 @@ impl AstLexer {
         // distinct file-format magics (ZIP+GIF, PDF+PHP, PNG+ELF, ...) is a
         // polyglot file regardless of the declared Content-Type — no single
         // parser accepts all of them.
-        if matches!(req.method.to_ascii_uppercase().as_str(), "POST" | "PUT" | "PATCH")
-            && req.body.len() > 8
+        if matches!(
+            req.method.to_ascii_uppercase().as_str(),
+            "POST" | "PUT" | "PATCH"
+        ) && req.body.len() > 8
         {
             let magics: [(&str, &str); 9] = [
                 ("zip", "PK\u{3}\u{4}"),
@@ -4528,8 +4746,7 @@ impl AstLexer {
                 .decode_utf8_lossy()
                 .to_lowercase();
             let p = p_dec.trim_end_matches('?');
-            if RE_WEBASSET_EXT.get().unwrap().is_match(p)
-                && RE_ACCT_PATH.get().unwrap().is_match(p)
+            if RE_WEBASSET_EXT.get().unwrap().is_match(p) && RE_ACCT_PATH.get().unwrap().is_match(p)
             {
                 tokens.has_cache_deception = true;
                 tokens
@@ -5177,22 +5394,23 @@ impl AstLexer {
             // but ONLY for the privilege-flavored key set: `id`/`uid`/`tag`
             // repeat legitimately (multi-id filters, GraphQL variables), so
             // generic keys stay benign (heldout_v7 HPP vs benign controls).
-            let sensitive_dup = dup_keys.iter().any(|(k, vals)| {
-                vals.len() > 1 && SENSITIVE_KEYS.contains(&k.as_str())
-            });
+            let sensitive_dup = dup_keys
+                .iter()
+                .any(|(k, vals)| vals.len() > 1 && SENSITIVE_KEYS.contains(&k.as_str()));
             let pollution = sensitive_dup
                 || dup_keys.iter().any(|(_, vals)| {
                     vals.len() > 1
                         && vals
                             .iter()
                             .any(|v| RE_PRIV_LIKE_VALUE.get().unwrap().is_match(v))
-                }) || bracket_keys_all.values().any(|vals| {
-                let distinct: std::collections::BTreeSet<&String> = vals.iter().collect();
-                distinct.len() > 1
-                    && vals
-                        .iter()
-                        .any(|v| RE_PRIV_LIKE_VALUE.get().unwrap().is_match(v))
-            });
+                })
+                || bracket_keys_all.values().any(|vals| {
+                    let distinct: std::collections::BTreeSet<&String> = vals.iter().collect();
+                    distinct.len() > 1
+                        && vals
+                            .iter()
+                            .any(|v| RE_PRIV_LIKE_VALUE.get().unwrap().is_match(v))
+                });
             if pollution {
                 tokens.has_parameter_pollution_signal = true;
                 tokens
@@ -5388,8 +5606,12 @@ impl AstLexer {
                                 .push("RANGE_HEADER_ABUSE".to_string());
                         }
                     }
-                    "if" | "if-match" | "if-none-match" | "if-modified-since"
-                    | "if-unmodified-since" | "if-range" => {
+                    "if"
+                    | "if-match"
+                    | "if-none-match"
+                    | "if-modified-since"
+                    | "if-unmodified-since"
+                    | "if-range" => {
                         let vl = v.to_ascii_lowercase();
                         if vl.contains("http://")
                             || vl.contains("https://")
@@ -5405,10 +5627,19 @@ impl AstLexer {
                     }
                     "trailer" => {
                         let vl = v.to_ascii_lowercase();
-                        if ["content-length", "transfer-encoding", "host", "keep-alive", "te", "trailer"]
-                            .iter()
-                            .any(|t| vl.split(|c: char| c == ',' || c == ' ').any(|w| w.trim() == *t))
-                        {
+                        if [
+                            "content-length",
+                            "transfer-encoding",
+                            "host",
+                            "keep-alive",
+                            "te",
+                            "trailer",
+                        ]
+                        .iter()
+                        .any(|t| {
+                            vl.split(|c: char| c == ',' || c == ' ')
+                                .any(|w| w.trim() == *t)
+                        }) {
                             tokens.has_smuggling_desync = true;
                             tokens
                                 .active_token_names
@@ -5449,7 +5680,11 @@ impl AstLexer {
                 }
             }
             // Numeric HTML-entity runs decoding to keyword text.
-            if RE_HEX_ENTITY_RUN.get().unwrap().is_match(&tokens.normalized_text) {
+            if RE_HEX_ENTITY_RUN
+                .get()
+                .unwrap()
+                .is_match(&tokens.normalized_text)
+            {
                 tokens.has_keyword_smuggling = true;
                 tokens
                     .active_token_names
@@ -5485,7 +5720,9 @@ impl AstLexer {
             // Upload filename traversal smuggled in a body field
             // (multipart-style filename="....//....//etc/..." bodies).
             let body_l = req.body.to_ascii_lowercase();
-            if (body_l.contains("filename=") || body_l.contains("filename*=") || body_l.contains("name="))
+            if (body_l.contains("filename=")
+                || body_l.contains("filename*=")
+                || body_l.contains("name="))
                 && (body_l.contains("../")
                     || body_l.contains("..\\")
                     || body_l.contains("%2e%2e")
@@ -5529,9 +5766,21 @@ impl AstLexer {
                 }
                 // Fragment spread + credential-shaped field names.
                 if (b.contains("...f") || b.contains("fragment "))
-                    && ["password", "secret", "token", "ssn", "creditcard", "hash", "salt", "apikey", "api_key", "privatekey", "private_key"]
-                        .iter()
-                        .any(|f| b.contains(f))
+                    && [
+                        "password",
+                        "secret",
+                        "token",
+                        "ssn",
+                        "creditcard",
+                        "hash",
+                        "salt",
+                        "apikey",
+                        "api_key",
+                        "privatekey",
+                        "private_key",
+                    ]
+                    .iter()
+                    .any(|f| b.contains(f))
                 {
                     tokens.has_graphql_abuse = true;
                     tokens
@@ -5809,18 +6058,14 @@ impl AstLexer {
                 });
                 if hit {
                     tokens.has_lfi_extended_signal = true;
-                    tokens
-                        .active_token_names
-                        .push("FILENAME_PROBE".to_string());
+                    tokens.active_token_names.push("FILENAME_PROBE".to_string());
                 }
             }
             // SSRF parser-differential forms: space+&/@ userinfo, localhost
             // family, ::1, decimal/hex loopback (CRS 934120/934190).
             if RE_SSRF_CONFUSE.get().unwrap().is_match(&norm) {
                 tokens.has_ssrf_metadata = true;
-                tokens
-                    .active_token_names
-                    .push("SSRF_CONFUSION".to_string());
+                tokens.active_token_names.push("SSRF_CONFUSION".to_string());
             }
             // mime=text/xml body claiming XML while carrying HTML event
             // handlers or namespaced/script markup (CRS 941160).
@@ -5885,8 +6130,7 @@ impl AstLexer {
             // mentioning "nmap" in a body stays benign (CRS 913100).
             {
                 let ua_hit = req.headers.iter().any(|(k, v)| {
-                    k.eq_ignore_ascii_case("user-agent")
-                        && RE_SCANNER_UA.get().unwrap().is_match(v)
+                    k.eq_ignore_ascii_case("user-agent") && RE_SCANNER_UA.get().unwrap().is_match(v)
                 });
                 if ua_hit {
                     tokens.has_protocol_enforcement_signal = true;
@@ -6251,11 +6495,7 @@ impl AstLexer {
                         // language: <script>, union select, ../, system(,
                         // __import__ — param values arrive base64-wrapped
                         // (heldout_v9 base64_param).
-                        if RE_B64_DECODED_ATTACK
-                            .get()
-                            .unwrap()
-                            .is_match(&sl)
-                        {
+                        if RE_B64_DECODED_ATTACK.get().unwrap().is_match(&sl) {
                             tokens.has_keyword_smuggling = true;
                             tokens
                                 .active_token_names

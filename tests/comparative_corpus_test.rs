@@ -382,9 +382,9 @@ fn heldout_v10_reproduction_matches_the_published_report() {
         t.blocked.len(),
         post_tuning["counts"]["blocked_controls"].as_u64().unwrap() as usize,
         concat!(
-        "The false-positive behaviour on held-out controls changed.\n",
-        "Update corpus/heldout_v10_post_tuning_report.json and the status documents."
-    )
+            "The false-positive behaviour on held-out controls changed.\n",
+            "Update corpus/heldout_v10_post_tuning_report.json and the status documents."
+        )
     );
     assert_eq!(
         t.missed.len(),
